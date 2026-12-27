@@ -76,6 +76,7 @@ export default function Home() {
                                 </p>
                             </div>
                         </div>
+                        {/* test branch */}
                         <div className='rightCard md:col-span-3 bg-blue-500 card rounded-sm p-2 border-2 border-indigo-600 '>
                             <div className='flex gap-2'>
                                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -86,7 +87,7 @@ export default function Home() {
                                         >
                                             <div className="mb-2 flex justify-between">
                                                 <h3 className="font-bold">{Pokemon?.name}</h3>
-                                                <span className="text-sm">5</span>
+                                                <span className="text-sm">{Pokemon?.url}</span>
                                             </div>
 
                                             <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">

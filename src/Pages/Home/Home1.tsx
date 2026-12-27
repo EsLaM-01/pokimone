@@ -13,23 +13,34 @@ import { useQuery } from '@tanstack/react-query';
 // } catch (error) {
 //   console.error(error);
 // }
-
-const url = 'https://pokeapi.co/api/v2/pokemon';
-function getPokimon() {
+const url = `https://pokeapi.co/api/v2/pokemon?limit=6&offset=6`
+const url1 = 'https://pokeapi.co/api/v2/pokemon/';
+function getPokimons() {
+    return axios.get(url)
+}
+function getPokimonDetails() {
     return axios.get(url)
 }
 export default function Home1() {
-
-
-    const {data ,isLoading ,error,isError} = useQuery(
+    const {data,isLoading } = useQuery(
         {
             queryKey: ["pok"],
-            queryFn: getPokimon
+            queryFn: getPokimonDetails
         }
     );
-    console.log(data?.data.results);
+    // const {data:poki ,isLoading:loade} = useQuery(
+    //     {
+    //         queryKey: ["pokd"],
+    //         queryFn: getPokimonDetails
+    //     }
+    // );
+    
+    console.log(data?.data);
     return (
-        <div className="min-h-screen bg-slate-900 p-3">
+        <>
+       {
+        isLoading ? (<p> Loading ....... </p>) : (
+             <div className="min-h-screen bg-slate-900 p-3">
             <div className="container mx-auto rounded-xl bg-white p-4">
 
                 <NavBar />
@@ -67,14 +78,15 @@ export default function Home1() {
                         {/* Pokemon Cards */}
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
-                            {[1, 2, 3, 4, 5, 6].map((item) => (
+                            {data?.data.results.map((boki) => (
                                 <div
-                                    key={item}
+                                    // key={pok.id}
                                     className="rounded-xl border border-gray-300 p-3"
                                 >
                                     <div className="mb-2 flex justify-between">
-                                        <h3 className="font-bold">Pokemon {item}</h3>
-                                        <span className="text-sm">#{item}</span>
+                                       
+                                        <h3 className="font-bold">{boki.name}</h3>
+                                        <span className="text-sm">#1</span>
                                     </div>
 
                                     <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">
@@ -106,5 +118,8 @@ export default function Home1() {
                 </div>
             </div>
         </div>
+        )
+       }
+       </>
     )
 }

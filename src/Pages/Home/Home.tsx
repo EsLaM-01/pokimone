@@ -27,11 +27,11 @@ export default function Home() {
                     response.data.results.map(async (pokemon) => {
                         const res = await axios.get(pokemon.url)
                         return res.data
-
-
-
                     })
-                ); const successfulPokemons = pokemonDetails.filter(
+                    
+                    
+                );console.log(pokemonDetails)
+                ; const successfulPokemons = pokemonDetails.filter(
                     (pokemon) => pokemon.status === 'fulfilled'
                 );
                 const finalPokemons = successfulPokemons.map(
@@ -82,12 +82,11 @@ export default function Home() {
 
                                     {pokimon.map((Pokemon) => (
                                         <div
-                                            // key={Pokemon}
                                             className="rounded-xl border border-gray-300 p-3"
                                         >
                                             <div className="mb-2 flex justify-between">
                                                 <h3 className="font-bold">{Pokemon?.name}</h3>
-                                                <span className="text-sm">{Pokemon?.id}</span>
+                                                <span className="text-sm">5</span>
                                             </div>
 
                                             <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">

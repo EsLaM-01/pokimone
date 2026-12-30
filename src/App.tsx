@@ -1,11 +1,10 @@
 
 import './App.css'
-
-import Home from './Pages/Home/Home'
-import Home1 from './Pages/Home/Home1'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './Layout/Layout'
 import HomeFetch from './Features/Pages/HomeFetch'
+import HomeReact from './Features/Pages/HomeReact'
+
 
 function App() {
   return (
@@ -13,7 +12,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route path="homefetch" element={<HomeFetch />} />
-          <Route path="homereact" element={<Home1 />} />
+          <Route path="homereact" element={<HomeReact />} />
         </Route>
       </Routes>
     </BrowserRouter>

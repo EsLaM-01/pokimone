@@ -4,8 +4,8 @@ import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
-  base: '/pokimone/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/pokimone/' : '/',
 
   devtools: {
     apply: 'serve',
@@ -22,4 +22,4 @@ export default defineConfig({
       usePolling: true,
     },
   },
-})
+}))

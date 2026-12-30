@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from 'react';
 import NavBar from '../../Component/NaveBar/NavBar'
-import logo from '../../assets/icon-logo.png'
 import axios from 'axios'
 
 export default function Home() {
@@ -24,7 +23,7 @@ export default function Home() {
                 // console.log(response.data.results);
 
                 const pokemonDetails = await Promise.allSettled(
-                    response.data.results.map(async (pokemon) => {
+                    response.data.results.map(async (pokemon: { url: string }) => {
                         const res = await axios.get(pokemon.url)
                         return res.data
                     })

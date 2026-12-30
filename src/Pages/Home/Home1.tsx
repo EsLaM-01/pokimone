@@ -14,10 +14,9 @@ import { useQuery } from '@tanstack/react-query';
 //   console.error(error);
 // }
 const url = `https://pokeapi.co/api/v2/pokemon?limit=6&offset=6`
-const url1 = 'https://pokeapi.co/api/v2/pokemon/';
-function getPokimons() {
-    return axios.get(url)
-}
+// function getPokimons() {
+//     return axios.get(url)
+// }
 function getPokimonDetails() {
     return axios.get(url)
 }
@@ -78,7 +77,7 @@ export default function Home1() {
                         {/* Pokemon Cards */}
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
-                            {data?.data.results.map((boki) => (
+                            {data?.data.results.map((boki: { name: string }) => (
                                 <div
                                     // key={pok.id}
                                     className="rounded-xl border border-gray-300 p-3"

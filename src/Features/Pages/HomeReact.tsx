@@ -36,7 +36,9 @@ export default function HomeReact() {
                 return res.data
             },
         })) ?? []
-    })
+    }
+    )
+
     return (
         <>
             {
@@ -78,7 +80,7 @@ export default function HomeReact() {
                                                 <div className="mb-2 flex justify-between">
 
                                                     <h3 className="font-bold">{boki.data?.name}</h3>
-                                                    <span className="text-sm">{boki.data?.id}</span>
+                                                    <span className="text-sm">#{boki.data?.id}</span>
                                                 </div>
 
                                                 <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">
@@ -90,11 +92,13 @@ export default function HomeReact() {
                                                 </div>
                                                 <div className="my-2 flex gap-2">
                                                     <span className="rounded-full bg-green-100 px-2 text-xs text-green-800">
-                                                        Grass
+                                                        {boki.data?.types[0].type.name}
                                                     </span>
-                                                    <span className="rounded-full bg-purple-100 px-2 text-xs text-purple-800">
-                                                        Poison
-                                                    </span>
+                                                    {boki.data?.types[1] && (
+                                                        <span className="rounded-full bg-purple-100 px-2 text-xs text-purple-800">
+                                                            {boki.data.types[1].type.name}
+                                                        </span>
+                                                    )}
                                                 </div>
                                                 <p className="text-sm text-gray-600">
                                                     A wonderful Pokémon with special abilities.

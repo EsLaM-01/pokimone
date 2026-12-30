@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from 'react';
-import NavBar from '../../Component/NaveBar/NavBar'
 import { getPokimons } from './Home/Api/PokimonsApi';
 
 export default function HomeFetch() {

@@ -1,43 +1,49 @@
-
 import axios from 'axios'
-import NavBar from '../../Component/NaveBar/NavBar'
-import logo from '../../assets/icon-logo.png'
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-
-// const options = {method: 'GET'};
-
-// try {
-//   const response = await fetch(url, options);
-//   const data = await response.json();
-//   console.log(data);
-// } catch (error) {
-//   console.error(error);
-// }
+interface PokemonDetail {
+    id: number;
+    name: string;
+    height: number;
+    weight: number;
+    sprites: {
+        front_default: string;
+    };
+    types: {
+        type: {
+            name: string;
+        };
+    }[];
+}
+interface Pokemon {
+    name: string;
+    url: string;
+}
+interface PokemonResponse {
+    results: Pokemon[];
+}
 
 export default function HomeReact() {
     const [page, setPage] = useState(1)
     const limit = 6
     const offset = (page - 1) * limit
     const urlPokimons = `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
-    function getPokimons() {
-        return axios.get(urlPokimons)
+   const { data, isLoading } = useQuery({
+    queryKey: ["pokimons", page],
+    queryFn: async () => {
+        const res = await axios.get<PokemonResponse>(urlPokimons);
+        return res.data;
     }
-    const { data, isLoading } = useQuery({
-        queryKey: ["pokimons", page],
-        queryFn: getPokimons
-    });
+});
     const getPokimonDetails = useQueries({
-        queries: data?.data.results.map((pokemon) => ({
-            queryKey: ['pokemon', pokemon.name],
-            // queryFn: () => axios.get(pokemon.url).then(res => res.data)
-            queryFn: async () => {
-                const res = await axios.get(pokemon.url)
-                return res.data
-            },
-        })) ?? []
-    }
-    )
+    queries: data?.results.map((pokemon) => ({
+        queryKey: ['pokemon', pokemon.name],
+        queryFn: async () => {
+            const res = await axios.get<PokemonDetail>(pokemon.url);
+            return res.data;
+        },
+    })) ?? []
+});
 
     return (
         <>
@@ -72,39 +78,46 @@ export default function HomeReact() {
                                     />
                                     {/* Pokemon Cards */}
                                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                        {getPokimonDetails.map((boki) => (
-                                            <div
-                                                // key={pok.id}
-                                                className="rounded-xl border border-gray-300 p-3"
-                                            >
-                                                <div className="mb-2 flex justify-between">
+                                        {getPokimonDetails.map((boki) => {
 
-                                                    <h3 className="font-bold">{boki.data?.name}</h3>
-                                                    <span className="text-sm">#{boki.data?.id}</span>
-                                                </div>
+                                            if (!boki.data) return null;
 
-                                                <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">
-                                                    <img
-                                                        src={boki.data?.sprites.front_default}
-                                                        alt="Pokemon"
-                                                        className="h-24 w-24 object-contain"
-                                                    />
-                                                </div>
-                                                <div className="my-2 flex gap-2">
-                                                    <span className="rounded-full bg-green-100 px-2 text-xs text-green-800">
-                                                        {boki.data?.types[0].type.name}
-                                                    </span>
-                                                    {boki.data?.types[1] && (
-                                                        <span className="rounded-full bg-purple-100 px-2 text-xs text-purple-800">
-                                                            {boki.data.types[1].type.name}
+                                            return (
+                                                <div
+                                                    key={boki.data.id}
+                                                    className="rounded-xl border border-gray-300 p-3"
+                                                >
+                                                    <div className="mb-2 flex justify-between">
+                                                        <h3 className="font-bold">{boki.data.name}</h3>
+                                                        <span className="text-sm">#{boki.data.id}</span>
+                                                    </div>
+
+                                                    <div className="flex h-32 items-center justify-center rounded-xl bg-gray-100">
+                                                        <img
+                                                            src={boki.data.sprites.front_default}
+                                                            alt={boki.data.name}
+                                                            className="h-24 w-24 object-contain"
+                                                        />
+                                                    </div>
+
+                                                    <div className="my-2 flex gap-2">
+                                                        <span className="rounded-full bg-green-100 px-2 text-xs text-green-800">
+                                                            {boki.data.types[0].type.name}
                                                         </span>
-                                                    )}
+
+                                                        {boki.data.types[1] && (
+                                                            <span className="rounded-full bg-purple-100 px-2 text-xs text-purple-800">
+                                                                {boki.data.types[1].type.name}
+                                                            </span>
+                                                        )}
+                                                    </div>
+
+                                                    <p className="text-sm text-gray-600">
+                                                        A wonderful Pokémon with special abilities.
+                                                    </p>
                                                 </div>
-                                                <p className="text-sm text-gray-600">
-                                                    A wonderful Pokémon with special abilities.
-                                                </p>
-                                            </div>
-                                        ))}
+                                            );
+                                        })}
                                     </div>
                                     <div className="flex justify-center gap-3 my-5">
                                         <button

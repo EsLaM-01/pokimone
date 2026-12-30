@@ -66,10 +66,10 @@ export default function HomeFetch() {
     return (
         <>
             {loading ? (<p>Loding ............ </p>) : (
-                <div className='min-h-full  container m-auto p-3'>
+                <div className='min-h-full bg-amber-200 container m-auto p-3'>
                     <NavBar />
                     <div className='grid grid-cols-1 md:grid-cols-4 gap-4 '>
-                        <div className='leftCard md:col-span-1  card rounded-sm p-2 border-2 border-indigo-600'>
+                        <div className='leftCard md:col-span-1 bg-red-500 card rounded-sm p-2 border-2 border-indigo-600'>
                             <h3>
                                 leftCard
                             </h3>
@@ -83,7 +83,7 @@ export default function HomeFetch() {
                             </div>
                         </div>
                         {/* test branch */}
-                        <div className='rightCard md:col-span-3  card rounded-sm p-2 border-2 border-indigo-600 '>
+                        <div className='rightCard md:col-span-3 bg-blue-500 card rounded-sm p-2 border-2 border-indigo-600 '>
                             <div className='flex gap-2'>
                                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 
